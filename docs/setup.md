@@ -112,7 +112,7 @@ Push-Location demo\trafficai-frontend
 npm.cmd ci --include=dev --no-audit --no-fund
 npm.cmd run build
 Pop-Location
-.\Demo.bat
+.\.venv\Scripts\python.exe -B demo\run.py
 ~~~
 
-Uygulama yalnızca yerel 8000 portunu dinler. Başlatıcı iki gerçek model hazır olduğunda tarayıcıyı açar. M1 ve M3 için weights altındaki ilgili seed_42/best.pt dosyaları gerekir.
+Uygulama yalnızca yerel 8000 portunu dinler. Bu komut kendi eğittiğiniz modeller için `weights` altındaki `seed_42/best.pt` dosyalarını okur. Sunucu hazırken [tahmin ekranını](http://localhost:8000/forecast) açın. Hazır demo için kökteki `Demo.bat` yeterlidir.

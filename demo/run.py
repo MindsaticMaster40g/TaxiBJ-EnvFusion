@@ -13,13 +13,13 @@ from app.config import Settings
 from app.main import create_app
 
 
-def build_demo(workspace):
+def build_demo(workspace, weights=DEMO.parent / "weights"):
     settings = Settings(
         model_backend="off",
         model_backend_forecast_m1="real",
         model_backend_forecast_m3="real",
         model_package_flow="traffic_model.inference.adapter",
-        model_weights_dir=str(DEMO.parent / "weights"),
+        model_weights_dir=str(weights),
         samples_dir=str(DEMO.parent / "data" / "taxibj_samples"),
         temp_dir=str(Path(workspace) / "backend"),
     )
