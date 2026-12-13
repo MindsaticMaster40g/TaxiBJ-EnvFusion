@@ -5,18 +5,20 @@ export type HeatmapPalette = "traffic" | "error";
 type RGB = [number, number, number];
 
 const TRAFFIC_STOPS: RGB[] = [
-  [9, 20, 39],     // düşük akış
-  [18, 63, 110],
-  [27, 146, 179],
-  [79, 214, 168],
-  [248, 224, 96],  // yüksek akış
+  [251, 244, 232], // #FBF4E8 düşük akış
+  [241, 206, 152], // #F1CE98
+  [228, 150, 85],  // #E49655
+  [197, 74, 52],   // #C54A34
+  [145, 22, 16],   // #911610
+  [58, 11, 9],     // #3A0B09 yüksek akış
 ];
 
 const ERROR_STOPS: RGB[] = [
-  [17, 24, 39],    // 0 hata
-  [112, 56, 20],
-  [217, 119, 6],
-  [239, 68, 68],   // yüksek mutlak hata
+  [248, 239, 224], // #F8EFE0 0 hata
+  [232, 184, 120], // #E8B878
+  [204, 92, 42],   // #CC5C2A
+  [166, 28, 20],   // #A61C14
+  [64, 10, 12],    // #400A0C yüksek mutlak hata
 ];
 
 function samplePalette(t: number, palette: HeatmapPalette): RGB {

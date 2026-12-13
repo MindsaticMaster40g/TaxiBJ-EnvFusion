@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   Activity,
   BrainCircuit,
@@ -7,7 +7,6 @@ import {
   Clapperboard,
   LayoutDashboard,
   Settings,
-  TrafficCone,
   Wifi,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -31,8 +30,18 @@ function summarizeFeatures(health: HealthResponse | null): string {
   return `${readyCount}/${items.length} özellik hazır · v${health.schema_version}`;
 }
 
+const ROUTE_TITLES: Record<string, string> = {
+  "/": "Genel Bakış",
+  "/photo": "Fotoğraf Analizi",
+  "/video": "Video Analizi",
+  "/forecast": "Trafik Tahmini",
+  "/settings": "Sistem Ayarları",
+};
+
 export default function Layout() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
+  const location = useLocation();
+  const currentPageTitle = ROUTE_TITLES[location.pathname] || "Akıllı Trafik";
 
   useEffect(() => {
     let alive = true;
@@ -68,14 +77,18 @@ export default function Layout() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-mark">
-            <TrafficCone size={23} />
+          <div className="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4.5 14.5 A7.5 7.5 0 0 1 19.5 14.5 Z" fill="#A61C14" />
+              <line x1="2.5" y1="16.8" x2="21.5" y2="16.8" stroke="#E49655" strokeWidth="1.8" strokeLinecap="round" />
+              <line x1="5.5" y1="20" x2="18.5" y2="20" stroke="#F4E5CE" strokeOpacity="0.65" strokeWidth="1.4" strokeLinecap="round" />
+            </svg>
           </div>
           <div>
             <strong>
               Trafik<span>AI</span>
             </strong>
-            <small>SMART TRAFFIC SYSTEM</small>
+            <small>SUBÜ · GÖRÜNTÜ İŞLEME</small>
           </div>
         </div>
         <div className="nav-caption">ÇALIŞMA ALANI</div>
@@ -120,11 +133,12 @@ export default function Layout() {
           <div className="breadcrumb">
             <span>Çalışma Alanı</span>
             <ChevronRight size={14} />
-            <b>Akıllı Trafik</b>
+            <b>{currentPageTitle}</b>
           </div>
           <div className="topbar-right">
-            <span className="live-indicator">
-              <Wifi size={15} /> {health ? (health.status === "ok" ? "Canlı sistem" : "Kısmi sistem") : "Çevrimdışı"}
+            <span className={`live-indicator ${statusLightClass}`}>
+              <span className={`status-light ${statusLightClass}`} />
+              <Wifi size={14} /> {health ? (health.status === "ok" ? "Canlı sistem" : "Kısmi sistem") : "Çevrimdışı"}
             </span>
             <div className="top-avatar">TA</div>
           </div>

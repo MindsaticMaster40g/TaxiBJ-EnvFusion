@@ -435,34 +435,37 @@ export default function VideoAnalysis() {
                       <div style={{ width: "100%", height: 240 }}>
                         <ResponsiveContainer>
                           <ComposedChart data={chartData}>
-                            <CartesianGrid stroke="#1e2b3c" strokeDasharray="3 5" />
+                            <CartesianGrid stroke="#DFC7A7" strokeDasharray="3 4" />
                             <XAxis
                               dataKey="t_seconds"
                               type="number"
                               domain={["dataMin", "dataMax"]}
                               tickFormatter={(v) => `${v} sn`}
-                              tick={{ fill: "#8190a5", fontSize: 11 }}
+                              tick={{ fill: "#5A453B", fontSize: 11 }}
                             />
                             <YAxis
                               yAxisId="left"
                               domain={[0, 100]}
                               unit="%"
-                              tick={{ fill: "#8190a5", fontSize: 11 }}
+                              tick={{ fill: "#5A453B", fontSize: 11 }}
                             />
                             <YAxis
                               yAxisId="right"
                               orientation="right"
                               allowDecimals={false}
-                              tick={{ fill: "#8190a5", fontSize: 11 }}
+                              tick={{ fill: "#5A453B", fontSize: 11 }}
                             />
                             <Tooltip
                               contentStyle={{
-                                background: "#101b2b",
-                                border: "1px solid #29384d",
-                                borderRadius: 10,
-                                color: "#eaf2fb",
-                                fontSize: 11,
+                                background: "#1B110E",
+                                border: "1px solid #4B0F0B",
+                                borderRadius: 8,
+                                color: "#FBF4E8",
+                                fontSize: 12,
+                                boxShadow: "0 8px 24px rgba(33, 22, 18, 0.2)",
                               }}
+                              itemStyle={{ color: "#F4E5CE" }}
+                              labelStyle={{ color: "#E49655", fontWeight: 700, marginBottom: 4 }}
                               labelFormatter={(v) => {
                                 const pt = chartData.find((d) => d.t_seconds === Number(v));
                                 if (!pt) return `${v} sn`;
@@ -485,8 +488,8 @@ export default function VideoAnalysis() {
                                 yAxisId="left"
                                 x1={band.t_seconds}
                                 x2={band.end_seconds}
-                                fill="#94a3b8"
-                                fillOpacity={0.2}
+                                fill="#9A8577"
+                                fillOpacity={0.24}
                               />
                             ))}
                             <Area
@@ -494,9 +497,10 @@ export default function VideoAnalysis() {
                               type="monotone"
                               dataKey="coverage_percent"
                               name="Doluluk oranı"
-                              stroke="#20c9d8"
-                              fill="#20c9d8"
-                              fillOpacity={0.2}
+                              stroke="#A61C14"
+                              fill="#A61C14"
+                              fillOpacity={0.18}
+                              strokeWidth={2.2}
                               connectNulls={false}
                             />
                             <Line
@@ -504,9 +508,9 @@ export default function VideoAnalysis() {
                               type="monotone"
                               dataKey="vehicle_count"
                               name="Araç sayısı"
-                              stroke="#f59e0b"
-                              strokeWidth={2}
-                              dot={{ r: 3 }}
+                              stroke="#C87528"
+                              strokeWidth={2.2}
+                              dot={{ r: 3.5, fill: "#E49655", stroke: "#4B0F0B", strokeWidth: 1.5 }}
                               connectNulls={false}
                             />
                           </ComposedChart>

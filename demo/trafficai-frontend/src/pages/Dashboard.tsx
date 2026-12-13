@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import {
-  Activity,
   ArrowUpRight,
   BrainCircuit,
   Camera,
@@ -10,7 +9,6 @@ import {
   Gauge,
   RefreshCw,
   Server,
-  Zap,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
@@ -101,15 +99,14 @@ export default function Dashboard() {
       />
 
       <div className="welcome-banner">
-        <div className="welcome-glow" />
         <div className="welcome-copy">
           <span className="banner-kicker">
-            <Zap size={13} /> 4BYTE.EXE • TRAFİK ANALİZİ VE TAHMİN
+            SAKARYA UYGULAMALI BİLİMLER ÜNİVERSİTESİ · 4BYTE.EXE
           </span>
           <h2>
-            Trafiğin nabzını
+            Kentsel trafik analizini
             <br />
-            <em>gerçek veriyle</em> yakalayın.
+            <em>gerçek veriyle</em> yönetin.
           </h2>
           <p>
             Fotoğraf ve videolardan anlık doluluk ölçün; TaxiBJ zaman kesitleri üzerinde M1 ve M3 EnvFusion trafik tahminlerini karşılaştırın.
@@ -121,16 +118,34 @@ export default function Dashboard() {
             <Link to="/photo" className="btn btn-ghost">
               Fotoğraf analizi <ArrowUpRight size={15} />
             </Link>
+            <Link to="/video" className="btn btn-ghost">
+              Video analizi <ArrowUpRight size={15} />
+            </Link>
           </div>
         </div>
-        <div className="banner-art">
-          <div className="radar radar-one" />
-          <div className="radar radar-two" />
-          <div className="radar-center">
-            <Activity size={34} />
+        <div className="banner-telemetry" aria-label="Sistem telemetri özeti">
+          <div className="telemetry-head">
+            <span>ÇALIŞMA ORTAMI ÖZETİ</span>
+            <span className={`telemetry-badge ${!health ? "offline" : health.status === "ok" ? "online" : "degraded"}`}>
+              {!health ? "ÇEVRİMDIŞI" : health.status === "ok" ? "HAZIR" : "KISMİ"}
+            </span>
           </div>
-          <span className="radar-tag tag-a">API v{health?.schema_version || "—"}</span>
-          <span className="radar-tag tag-b">TAKSİBJ 32×32</span>
+          <div className="telemetry-row">
+            <span>API Şeması</span>
+            <b>v{health?.schema_version || "—"}</b>
+          </div>
+          <div className="telemetry-row">
+            <span>Bölgesel Izgara</span>
+            <b>TaxiBJ 32×32 · UTC+8</b>
+          </div>
+          <div className="telemetry-row">
+            <span>Aktif Modüller</span>
+            <b>{health ? `${readyCount} / ${featureCards.length} hazır` : "Bağlantı bekleniyor"}</b>
+          </div>
+          <div className="telemetry-row">
+            <span>Tahmin Modelleri</span>
+            <b>SwinLSTM M1 &amp; M3 EnvFusion</b>
+          </div>
         </div>
       </div>
 
