@@ -1,0 +1,330 @@
+{
+  "experiment": "A64",
+  "model": "M4 Cross-Attention",
+  "seed": 42,
+  "split": "test",
+  "scale": "raw_flow",
+  "n_windows": 1263,
+  "comparison": "Her sürüm aynı sıradaki 1.263 benzersiz test penceresiyle ayrı bir Python işleminde ölçüldü. Yüzdeler aynı çalışma ortamındaki FP32 değerine göre 100 × (sürüm / FP32 − 1) olarak hesaplandı.",
+  "protocol": {
+    "system": "Windows AMD64",
+    "cpu": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "python": "3.13.17",
+    "device": "CPU",
+    "intra_op_threads": 2,
+    "inter_op_threads": 1,
+    "batch_size": 1,
+    "warmup": 5,
+    "timed_per_variant": 1263,
+    "passes": 1,
+    "onnx_provider": "CPUExecutionProvider",
+    "torch_quantized_engine": "onednn",
+    "history_shape": [
+      1,
+      4,
+      2,
+      32,
+      32
+    ],
+    "context_shape": [
+      1,
+      4,
+      26
+    ],
+    "forecast_shape": [
+      1,
+      4,
+      2,
+      32,
+      32
+    ],
+    "horizons_min": [
+      30,
+      60,
+      90,
+      120
+    ],
+    "window_hash_algorithm": "SHA-256 of json.dumps(ordered window IDs).encode()",
+    "clock": "perf_counter_ns",
+    "timing": "Her pencerede dört ufkun toplam CPU tahmin süresi. ONNX için NumPy ile tensör arası dönüşüm dahil. Veri okuma, model yükleme, kalibrasyon, ısınma ve metrik hesabı süre dışında.",
+    "memory": "Isınma bitince Windows GetProcessMemoryInfo ile okunan işlem çalışma kümesi, MiB. Model, veri, kitaplıklar ve Python dahildir. Tepe bellek veya VRAM ölçülmedi.",
+    "size": "ONNX için tüm grafik baytları, PyTorch için torch.save(state_dict) baytları ölçüldü. Boyut karşılaştırmaları aynı biçimle sınırlıdır."
+  },
+  "sources": {
+    "fp32_onnx": "weights/optimized/m4_seed_42_fp32.onnx",
+    "fp32_torch": "weights/m4/seed_42/best.pt",
+    "qat_torch": "weights/optimized/m4_qat/seed_42/best.pt",
+    "benchmark": "traffic_model/optimization/benchmark.py",
+    "fp16": "traffic_model/optimization/fp16.py",
+    "ptq": "traffic_model/optimization/int8.py",
+    "qat": "traffic_model/optimization/qat.py"
+  },
+  "conversions": {
+    "onnx_fp16": "FP32 giriş ve çıkış, uygun işlemlerde FP16. CPU yürütücüsü işlemleri FP32’ye yükseltebilir.",
+    "onnx_ptq": "Eğitimden eşit aralıklı 32 örnekle statik QDQ. Kanal başına INT8, Conv, Gemm ve sabit ağırlıklı MatMul. ONNX Runtime ön işleme önerisi verdi.",
+    "torch_qat": "M4 başlangıç ağırlıklarından bir ek epoch, ardından 31 katman INT8. Dikkat işlemleri FP32. Kazanımın ne kadarının ek eğitime bağlı olduğu ayrıştırılmadı."
+  },
+  "findings": [
+    "En düşük medyan gecikme ONNX FP32 ile ölçüldü.",
+    "En düşük genel MAE ve RMSE, kısmi INT8 QAT ile ölçüldü. PyTorch FP32’ye göre daha küçük ağırlık kaydı ve daha yüksek gecikme gözlendi.",
+    "Sonuçlar tek tohumda, tek CPU yapılandırmasında birer geçişe aittir. GPU hızlanması ya da istatistiksel anlamlılık iddia edilmez."
+  ],
+  "runs": {
+    "onnx_fp32": {
+      "n": 1263,
+      "mean_ms": 8.206127790973872,
+      "median_ms": 8.1433,
+      "p95_ms": 9.01615,
+      "process_mib": 963.328125,
+      "metrics": {
+        "overall": {
+          "mae": 13.653692072781759,
+          "rmse": 23.214453667936244
+        },
+        "by_horizon": {
+          "30": {
+            "mae": 12.506892557651389,
+            "rmse": 20.51559015017116
+          },
+          "60": {
+            "mae": 13.40670042483803,
+            "rmse": 22.709002510398037
+          },
+          "90": {
+            "mae": 13.994731318773649,
+            "rmse": 24.009656914873812
+          },
+          "120": {
+            "mae": 14.706443989863967,
+            "rmse": 25.349390071676716
+          }
+        },
+        "by_channel": {
+          "inflow": {
+            "mae": 13.611854123337316,
+            "rmse": 23.123046854367832
+          },
+          "outflow": {
+            "mae": 13.695530022226201,
+            "rmse": 23.30550197640521
+          }
+        }
+      },
+      "kind": "onnx_fp32",
+      "size_bytes": 12216971,
+      "window_sha256": "0e763229bbc54587c15766960b43bd9aeb3fe6c96d07a67bd648d9a840e9f8f7",
+      "torch_version": "2.11.0+cu128",
+      "ort_version": "1.32.0",
+      "size_scope": "ONNX graph with weights"
+    },
+    "onnx_fp16": {
+      "n": 1263,
+      "mean_ms": 12.382854948535234,
+      "median_ms": 12.2696,
+      "p95_ms": 13.27844,
+      "process_mib": 995.58203125,
+      "metrics": {
+        "overall": {
+          "mae": 13.653434260923854,
+          "rmse": 23.21440206623674
+        },
+        "by_horizon": {
+          "30": {
+            "mae": 12.505749104973736,
+            "rmse": 20.51473806164503
+          },
+          "60": {
+            "mae": 13.406408927926487,
+            "rmse": 22.708826093966753
+          },
+          "90": {
+            "mae": 13.994971064420055,
+            "rmse": 24.010097482897322
+          },
+          "120": {
+            "mae": 14.706607946375128,
+            "rmse": 25.349631392377706
+          }
+        },
+        "by_channel": {
+          "inflow": {
+            "mae": 13.611654945577945,
+            "rmse": 23.123138052295083
+          },
+          "outflow": {
+            "mae": 13.695213576269758,
+            "rmse": 23.305308691375366
+          }
+        }
+      },
+      "kind": "onnx_fp16",
+      "size_bytes": 14520469,
+      "window_sha256": "0e763229bbc54587c15766960b43bd9aeb3fe6c96d07a67bd648d9a840e9f8f7",
+      "torch_version": "2.11.0+cu128",
+      "ort_version": "1.32.0",
+      "size_scope": "ONNX graph with weights",
+      "vs_fp32": {
+        "baseline": "onnx_fp32",
+        "median_latency_change_pct": 50.671103852246645,
+        "size_change_pct": 18.854902741440572,
+        "mae_change_pct": -0.001888220830892351,
+        "rmse_change_pct": -0.00022228263582002583
+      }
+    },
+    "onnx_ptq": {
+      "n": 1263,
+      "mean_ms": 15.05215423594616,
+      "median_ms": 14.9805,
+      "p95_ms": 16.149549999999998,
+      "process_mib": 1011.33984375,
+      "metrics": {
+        "overall": {
+          "mae": 13.793831334526178,
+          "rmse": 23.39134269815452
+        },
+        "by_horizon": {
+          "30": {
+            "mae": 12.63887222137465,
+            "rmse": 20.693816944670647
+          },
+          "60": {
+            "mae": 13.524362826762141,
+            "rmse": 22.849871814624063
+          },
+          "90": {
+            "mae": 14.129046346542907,
+            "rmse": 24.180125375787327
+          },
+          "120": {
+            "mae": 14.88304394342502,
+            "rmse": 25.565415858478502
+          }
+        },
+        "by_channel": {
+          "inflow": {
+            "mae": 13.753326824174765,
+            "rmse": 23.301061429941864
+          },
+          "outflow": {
+            "mae": 13.834335844877595,
+            "rmse": 23.481276853763497
+          }
+        }
+      },
+      "kind": "onnx_ptq",
+      "size_bytes": 15451116,
+      "window_sha256": "0e763229bbc54587c15766960b43bd9aeb3fe6c96d07a67bd648d9a840e9f8f7",
+      "torch_version": "2.11.0+cu128",
+      "ort_version": "1.32.0",
+      "size_scope": "ONNX graph with weights",
+      "vs_fp32": {
+        "baseline": "onnx_fp32",
+        "median_latency_change_pct": 83.96104773249174,
+        "size_change_pct": 26.47256017878736,
+        "mae_change_pct": 1.026383640391182,
+        "rmse_change_pct": 0.7619780019316069
+      }
+    },
+    "torch_fp32": {
+      "n": 1263,
+      "mean_ms": 21.2434873317498,
+      "median_ms": 21.2386,
+      "p95_ms": 22.710259999999998,
+      "process_mib": 795.80078125,
+      "metrics": {
+        "overall": {
+          "mae": 13.65369282316247,
+          "rmse": 23.214454166919122
+        },
+        "by_horizon": {
+          "30": {
+            "mae": 12.506892945267232,
+            "rmse": 20.515590221185086
+          },
+          "60": {
+            "mae": 13.406700886458347,
+            "rmse": 22.70900276331253
+          },
+          "90": {
+            "mae": 13.994732307702913,
+            "rmse": 24.00965771878521
+          },
+          "120": {
+            "mae": 14.706445153221383,
+            "rmse": 25.34939085404245
+          }
+        },
+        "by_channel": {
+          "inflow": {
+            "mae": 13.61185484902832,
+            "rmse": 23.123047328634705
+          },
+          "outflow": {
+            "mae": 13.695530797296618,
+            "rmse": 23.305502499918266
+          }
+        }
+      },
+      "kind": "torch_fp32",
+      "size_bytes": 2680451,
+      "window_sha256": "0e763229bbc54587c15766960b43bd9aeb3fe6c96d07a67bd648d9a840e9f8f7",
+      "torch_version": "2.11.0+cu128",
+      "ort_version": "1.32.0",
+      "size_scope": "torch.save(state_dict) without optimizer"
+    },
+    "torch_qat": {
+      "n": 1263,
+      "mean_ms": 34.703429453681714,
+      "median_ms": 34.4171,
+      "p95_ms": 37.43252999999999,
+      "process_mib": 806.66015625,
+      "metrics": {
+        "overall": {
+          "mae": 13.10662425038402,
+          "rmse": 22.4584813481922
+        },
+        "by_horizon": {
+          "30": {
+            "mae": 12.036511186496316,
+            "rmse": 19.846519284709725
+          },
+          "60": {
+            "mae": 12.883682410498093,
+            "rmse": 21.96331791679296
+          },
+          "90": {
+            "mae": 13.412232502161336,
+            "rmse": 23.201767658710104
+          },
+          "120": {
+            "mae": 14.094070902380329,
+            "rmse": 24.554833612695237
+          }
+        },
+        "by_channel": {
+          "inflow": {
+            "mae": 13.079391674257792,
+            "rmse": 22.416138955929508
+          },
+          "outflow": {
+            "mae": 13.133856826510245,
+            "rmse": 22.500744059756183
+          }
+        }
+      },
+      "kind": "torch_qat",
+      "size_bytes": 1578255,
+      "window_sha256": "0e763229bbc54587c15766960b43bd9aeb3fe6c96d07a67bd648d9a840e9f8f7",
+      "torch_version": "2.11.0+cu128",
+      "ort_version": "1.32.0",
+      "size_scope": "torch.save(state_dict) without optimizer",
+      "vs_fp32": {
+        "baseline": "torch_fp32",
+        "median_latency_change_pct": 62.04975845865543,
+        "size_change_pct": -41.11979663123855,
+        "mae_change_pct": -4.006744401414897,
+        "rmse_change_pct": -3.2564746657028465
+      }
+    }
+  }
+}

@@ -1,2 +1,34 @@
-# TaxiBJ-EnvFusion
-Four-step TaxiBJ flow forecasting with SwinLSTM, FiLM and cross-attention. Paired ablations and CPU inference benchmarks.
+# TaxiBJ EnvFusion
+
+4BYTE.exe · Sakarya Uygulamalı Bilimler Üniversitesi · Görüntü İşleme
+
+Dört yarım saatlik giriş ve çıkış haritasından sonraki 30, 60, 90 ve 120 dakikayı tahmin ediyoruz. M1 yalnızca akışı kullanır. M2 meteoroloji ve tatil bilgisini ekler. M3 akış farkı ve çevresel bağlamı FiLM ile, M4 aynı bilgileri çapraz dikkat ile işler.
+
+## Kurulum
+
+Windows x64, PowerShell 7, Python 3.13 ve CUDA 12.8 uyumlu NVIDIA ortamıyla çalıştık. Aşağıdaki komutları deponun kökünde çalıştırın. Kod ve belgeleri UTF-8 olarak açın.
+
+~~~powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install onnx==1.23.2 onnxruntime==1.32.0
+~~~
+
+## Deneyleri tekrarlama
+
+1. [TaxiBJ veri tanımındaki](https://github.com/TolicWang/DeepST/blob/master/data/TaxiBJ/README.md) dört akış dosyasını, meteoroloji ve tatil dosyalarını temin edin. [Veri hazırlama](docs/setup.md) adımlarını uygulayın. Ham veri ve model ağırlıkları bu depoda dağıtılmıyor.
+2. [Eğitim komutlarından](docs/training.md) istenen modeli ve tohumu seçin. Ana kıyas için M1 ve M3'ü 42 tohumuyla ayrı eğitin. M4 QAT eğitimi, M4 tohum 42 kaydından sonra çalışır.
+3. [Değerlendirmeyi](docs/testing.md) önce M1 tohum 42 ile başlatın. [Protokol](docs/experiments.md) ortak bölmeleri ve doğrulama kuralını verir.
+4. [M4 dışa aktarımından](docs/setup.md) sonra [CPU ölçümlerini](docs/benchmark.md) her sürüm için ayrı işlemde çalıştırın.
+
+## Etkileşimli demo
+
+Veri hazırlığı ve M1 ile M3 eğitimlerinden sonra [örnek oluşturma ve arayüz kurulumu](docs/setup.md) adımlarını izleyin. PowerShell'de `.\Demo.bat` çalıştırın veya dosyaya çift tıklayın. Tarayıcı [tahmin ekranını](http://localhost:8000/forecast) açar. Durdurmak için Ctrl+C kullanın.
+
+Gerçek gözlem modunda iki model aynı örneği kullanır. Varsayımsal havada gerçek hedefe göre puanlama yapılmaz. M4 çevrimdışı değerlendirilir. Bu başlatıcı fotoğraf ve videoyu kapalı tutar. [API sözleşmesi](docs/integration.md) haritaları ve hava alanlarını açıklar.
+
+## Deney kayıtları
+
+- [Sekiz eğitim ve test](evidence/runs.json) · [M1 ve M3 alt grupları](evidence/m1_vs_m3.json) · [M4 işlemci karşılaştırması](evidence/cpu.json)
+- Aynı 1263 test penceresi üzerinde M1 ve M3 için ham MAE sırasıyla 14,9918 ve 13,8889'dur. Bu kıyas tek tohuma aittir. M4'ün üç eşleştirilmiş koşusu keşifseldir.
+- Ortak pencere özeti, sıralı kimlik listesinin Python `json.dumps` ile kodlanan baytlarının SHA-256 değeridir. Her kayıt deneyde kullanılan modele ve veri bölümüne bağlıdır.

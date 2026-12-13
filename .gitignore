@@ -1,0 +1,25 @@
+# Yerel Python ortamı ve ayarlar
+/.venv/
+.env
+.env.local
+
+# Python ve test önbellekleri
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# TaxiBJ verileri ve deney çıktıları
+/data/
+/weights/
+/results/
+
+.tools/
+node_modules/
+dist/
+output/
+tmp/
+.codex-attachments/
+*.pt
+*.onnx
+*.npz
+*.h5

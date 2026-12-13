@@ -1,0 +1,162 @@
+{
+  "seed": 42,
+  "n_windows": 1263,
+  "split": "test",
+  "scale": "raw_flow",
+  "window_ids_matched_in_order": true,
+  "overall": {
+    "mae": {
+      "m1": 14.991790560898316,
+      "m3": 13.888921037584712,
+      "delta": -1.102869523313604,
+      "improvement_pct": 7.356489665684868
+    },
+    "rmse": {
+      "m1": 24.9677809736516,
+      "m3": 23.453421786833413,
+      "delta": -1.5143591868181865,
+      "improvement_pct": 6.065253409649354
+    }
+  },
+  "by_horizon": {
+    "30": {
+      "mae": {
+        "m1": 13.42988676170038,
+        "m3": 12.505693276465172,
+        "delta": -0.9241934852352092,
+        "improvement_pct": 6.881617854521622
+      },
+      "rmse": {
+        "m1": 21.589356170478222,
+        "m3": 20.570628906395864,
+        "delta": -1.018727264082358,
+        "improvement_pct": 4.718655137457914
+      }
+    },
+    "60": {
+      "mae": {
+        "m1": 14.498216993024093,
+        "m3": 13.627802038161281,
+        "delta": -0.8704149548628113,
+        "improvement_pct": 6.003599996341735
+      },
+      "rmse": {
+        "m1": 24.05459114470126,
+        "m3": 22.851940522637616,
+        "delta": -1.2026506220636435,
+        "improvement_pct": 4.99967184987288
+      }
+    },
+    "90": {
+      "mae": {
+        "m1": 15.485569781166939,
+        "m3": 14.313517130082243,
+        "delta": -1.1720526510846963,
+        "improvement_pct": 7.5686763073458865
+      },
+      "rmse": {
+        "m1": 25.971229314393845,
+        "m3": 24.30728946952062,
+        "delta": -1.6639398448732265,
+        "improvement_pct": 6.406858238131352
+      }
+    },
+    "120": {
+      "mae": {
+        "m1": 16.553488707701856,
+        "m3": 15.108671705630156,
+        "delta": -1.4448170020716997,
+        "improvement_pct": 8.728172215440413
+      },
+      "rmse": {
+        "m1": 27.82682051362712,
+        "m3": 25.76908406277888,
+        "delta": -2.057736450848239,
+        "improvement_pct": 7.394795427097183
+      }
+    }
+  },
+  "by_channel": {
+    "inflow": {
+      "mae": {
+        "m1": 14.955150234080708,
+        "m3": 13.876156412133577,
+        "delta": -1.0789938219471313,
+        "improvement_pct": 7.214864478514261
+      },
+      "rmse": {
+        "m1": 24.877954595255474,
+        "m3": 23.41748116428012,
+        "delta": -1.4604734309753553,
+        "improvement_pct": 5.870552683032411
+      }
+    },
+    "outflow": {
+      "mae": {
+        "m1": 15.028430887715926,
+        "m3": 13.901685663035845,
+        "delta": -1.1267452246800804,
+        "improvement_pct": 7.497424269363141
+      },
+      "rmse": {
+        "m1": 25.057285340852165,
+        "m3": 23.489307417265636,
+        "delta": -1.567977923586529,
+        "improvement_pct": 6.257573006243318
+      }
+    }
+  },
+  "ssim": {
+    "m1": 0.9576376676559448,
+    "m3": 0.963894248008728,
+    "delta": 0.006256580352783203,
+    "n_maps": 10104
+  },
+  "subgroups": {
+    "peak": {
+      "n_windows": 195,
+      "mae": {
+        "m1": 16.222460034501196,
+        "m3": 15.81459654933461,
+        "delta": -0.40786348516658677,
+        "improvement_pct": 2.5141901061809437
+      },
+      "rmse": {
+        "m1": 23.374257824963703,
+        "m3": 23.039429238259263,
+        "delta": -0.3348285867044396,
+        "improvement_pct": 1.432467243288652
+      }
+    },
+    "rain_snow": {
+      "n_windows": 20,
+      "mae": {
+        "m1": 17.4625009802837,
+        "m3": 16.124615541863285,
+        "delta": -1.3378854384204146,
+        "improvement_pct": 7.661476668954661
+      },
+      "rmse": {
+        "m1": 24.604350467679378,
+        "m3": 22.619852171967313,
+        "delta": -1.984498295712065,
+        "improvement_pct": 8.065639848200544
+      }
+    }
+  },
+  "method": {
+    "errors": "delta = M3 - M1. improvement_pct = 100 * (M1 - M3) / M1.",
+    "ssim": "Mean over 2D maps, separately per window, horizon and channel. Training min-max normalization, data_range=1.0 (raw span=1292), 7x7 uniform windows, skimage.metrics.structural_similarity.",
+    "subgroups": "Defined by the last observed time for each test window. Both scores pool all four horizons, both channels and all cells. Subgroups can overlap.",
+    "peak": "Weekdays 07:00-09:30 or 17:00-19:30 Beijing time, end exclusive. Context index 23.",
+    "rain_snow": "Any precipitation flag, zero-based weather categories 3 through 13, context[5:16].",
+    "scope": "One paired seed. Windows may overlap. No significance test or attribution to a single feature."
+  },
+  "inputs": [
+    "results/experiments/m1_seed_42_test.json",
+    "results/experiments/m3_seed_42_test.json",
+    "weights/m1/seed_42/best.pt",
+    "weights/m3/seed_42/best.pt",
+    "data/processed/scaler.json"
+  ]
+}
